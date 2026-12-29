@@ -30,4 +30,4 @@ To change the background, replace `background.jpg` with another JPEG of the same
 
 - `index.html`: the whole page, including styles and scripts
 - `background.jpg`: the background image
-- `icon.png`: the Home Screen and tab icon
+- `compass.png`: the Home Screen and tab icon
