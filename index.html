@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Start Page">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#585d7b">
@@ -63,12 +67,17 @@
   dialog button.main { background: #585d7b; color: #fff; }
 
   /* Touch screens have no hover, so always show the remove buttons. */
-  @media (hover: none) { .remove { opacity: 1; } }
+  @media (hover: none) { html { background: #585d7b; } .remove { opacity: 1; } }
 
   /* Phones */
   @media (max-width: 600px) {
     html { background: #585d7b; }
-    body { min-height: 100svh; background: url("background.jpg") center top / auto 100% no-repeat; }
+    /* Run the image on behind Safari's floating bottom bar, and fade its top into the
+       solid colour Safari shows behind the clock. */
+    body {
+      min-height: max(100lvh, calc(100svh + 110px));
+      background: linear-gradient(#585d7b, rgba(88, 93, 123, 0) 130px), url("background.jpg") center top / auto 100% no-repeat;
+    }
     nav { top: calc(10px + env(safe-area-inset-top)); right: 12px; }
     main { padding: max(90px, calc(50svh - 28px - 32px - 74px - 40px)) 16px calc(32px + env(safe-area-inset-bottom)); }
     .logo { width: 218px; height: 74px; }
@@ -82,6 +91,7 @@
     .tile { width: 88px; }
     dialog input { font-size: 16px; }
   }
+  @media (max-width: 600px) and (display-mode: standalone) { body { min-height: 100lvh; } }
 </style>
 </head>
 <body>
